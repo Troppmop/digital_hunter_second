@@ -9,7 +9,20 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./db/dump.sql:/docker-entrypoint-initdb.d/dump.sql
+      - ./dump.sql:/docker-entrypoint-initdb.d/dump.sql
+    networks:
+      - connectplz
 
+  app:
+    build: ./app
+    container_name: app
+    networks:
+      - connectplz
+    depends_on:
+      - mysql
+
+    
+networks:
+  connectplz:
 volumes:
   mysql_data:
